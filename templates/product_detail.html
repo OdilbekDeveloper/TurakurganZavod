@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} — {{ t.site_full }}{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 44px;">
+  <div class="container">
+    <a href="{% url 'catalog' %}{% if product.category_slug %}?category={{ product.category_slug }}{% endif %}" class="breadcrumb">
+      ← {{ t.back_to_catalog }}
+    </a>
+
+    <div class="detail-grid">
+      <!-- Left: Large Clickable Product Sheet -->
+      <div>
+        <div class="detail-media" data-lightbox-src="{{ product.img_url }}" data-lightbox-caption="{{ product.name }}">
+          <img src="{{ product.img_url }}" alt="{{ product.name }}">
+        </div>
+      </div>
+
+      <!-- Right: Engineering Specs & Quote Request -->
+      <div>
+        {% if product.category_title %}
+          <span class="eyebrow">{{ product.category_title }}</span>
+        {% endif %}
+        <h1 style="font-size: clamp(26px, 3vw, 36px); font-weight: 800; margin-bottom: 8px;">{{ product.name }}</h1>
+        {% if lang != 'ru' and product.name_ru %}
+          <p style="font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-muted); margin: 0 0 18px;">
+            RU Catalog Ref: {{ product.name_ru }}
+          </p>
+        {% endif %}
+
+        <p style="font-size: 15.5px; color: var(--ink-secondary); margin: 0 0 18px;">
+          {{ product.description }}
+        </p>
+
+        <table class="spec-table">
+          <tbody>
+            {% if product.gost_code %}
+            <tr>
+              <th>{{ t.spec_gost }}</th>
+              <td style="font-family: var(--font-mono);">{{ product.gost_code }}</td>
+            </tr>
+            {% endif %}
+            {% if product.material %}
+            <tr>
+              <th>{{ t.spec_material }}</th>
+              <td>{{ product.material }}</td>
+            </tr>
+            {% endif %}
+            {% if product.category_title %}
+            <tr>
+              <th>{{ t.spec_category }}</th>
+              <td>{{ product.category_title }}</td>
+            </tr>
+            {% endif %}
+          </tbody>
+        </table>
+
+        <!-- Inline Quote Request Card -->
+        <div class="card-box" style="margin-top: 24px;">
+          <h3 style="font-size: 19px; margin-bottom: 4px;">{{ t.product_quote_title }}</h3>
+          <p style="margin: 0 0 18px; font-size: 13.5px; color: var(--ink-secondary);">{{ t.product_quote_sub }}</p>
+
+          <form action="{% url 'add-contact' %}" method="post" data-ajax-inquiry>
+            {% csrf_token %}
+            <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
+            <input type="hidden" name="product_id" value="{{ product.id }}">
+            <div class="form-status" role="status"></div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="detail-name">{{ t.form_name }}</label>
+                <input id="detail-name" name="name" type="text" class="input" placeholder="{{ t.form_name_ph }}" required>
+              </div>
+              <div class="form-field">
+                <label for="detail-phone">{{ t.form_phone }}</label>
+                <input id="detail-phone" name="phone_number" type="tel" class="input" placeholder="{{ t.form_phone_ph }}" required>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="detail-subject">{{ t.form_subject }}</label>
+              <input id="detail-subject" name="subject" type="text" class="input" value="{{ product.name }}{% if product.gost_code %} ({{ product.gost_code }}){% endif %}" required>
+            </div>
+            <div class="form-field">
+              <label for="detail-message">{{ t.form_message }}</label>
+              <textarea id="detail-message" name="message" rows="3" class="textarea" placeholder="{{ t.form_message_ph }}" required></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary btn--full" data-sending="{{ t.form_sending }}">{{ t.form_submit }}</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if related_products %}
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header__text">
+        <h2 class="section-title" style="font-size: 26px;">{{ t.related_products }}</h2>
+      </div>
+      <a href="{% url 'catalog' %}{% if product.category_slug %}?category={{ product.category_slug }}{% endif %}" class="btn btn--outline btn--sm">{{ t.home_view_all_products }} →</a>
+    </div>
+    <div class="product-grid product-grid--4">
+      {% for item in related_products %}
+        {% include 'partials/product_card.html' with item=item %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

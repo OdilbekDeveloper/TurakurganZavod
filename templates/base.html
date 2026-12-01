@@ -1,0 +1,188 @@
+{% load static %}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ t.site_full }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ t.meta_desc }}{% endblock %}">
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <!-- Subtle Portfolio Demo & Language Bar -->
+  <div class="utility-bar">
+    <div class="container utility-bar__inner">
+      <div class="utility-bar__left">
+        <span class="demo-tag">{{ t.demo_badge }}</span>
+        <span class="utility-bar__text">{{ t.demo_bar_text }}</span>
+        <a class="utility-bar__link" href="https://github.com/OdilbekDeveloper/TurakurganZavod" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          <span>{{ t.demo_bar_link }}</span>
+        </a>
+      </div>
+      <div class="lang-switcher" role="group" aria-label="Language switcher">
+        {% for code in supported_languages %}
+        <a href="{% url 'set-language' code %}?next={{ request.get_full_path|urlencode }}"
+           class="lang-switcher__btn{% if lang == code %} is-active{% endif %}">{{ code }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navigation Header -->
+  <header id="site-header" class="site-header">
+    <div class="container site-header__inner">
+      <a href="{% url 'index' %}" class="brand" aria-label="{{ t.site_full }}">
+        <img src="{% static 'img/favicon.svg' %}" alt="" class="brand__mark">
+        <span class="brand__text">
+          <span class="brand__name">{{ t.site_short }}</span>
+          <span class="brand__sub">EST. 1973 · FOUNDRY</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="{% url 'index' %}" class="site-nav__link{% if current_url_name == 'index' %} is-active{% endif %}">{{ t.nav_home }}</a>
+        <a href="{% url 'catalog' %}" class="site-nav__link{% if current_url_name == 'catalog' or current_url_name == 'product-detail' %} is-active{% endif %}">{{ t.nav_catalog }}</a>
+        <a href="{% url 'gallery' %}" class="site-nav__link{% if current_url_name == 'gallery' %} is-active{% endif %}">{{ t.nav_gallery }}</a>
+        <a href="{% url 'about' %}" class="site-nav__link{% if current_url_name == 'about' %} is-active{% endif %}">{{ t.nav_about }}</a>
+        <a href="{% url 'developers' %}" class="site-nav__link{% if current_url_name == 'developers' %} is-active{% endif %}">{{ t.nav_developers }}</a>
+        <a href="{% url 'contact' %}" class="site-nav__link{% if current_url_name == 'contact' %} is-active{% endif %}">{{ t.nav_contact }}</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="{% url 'contact' %}" class="btn btn--primary btn--sm btn--quote-desktop">{{ t.nav_quote }}</a>
+        <button id="mobile-menu-toggle" class="mobile-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div class="mobile-drawer__links">
+        <a href="{% url 'index' %}" class="mobile-drawer__link{% if current_url_name == 'index' %} is-active{% endif %}">{{ t.nav_home }}</a>
+        <a href="{% url 'catalog' %}" class="mobile-drawer__link{% if current_url_name == 'catalog' or current_url_name == 'product-detail' %} is-active{% endif %}">{{ t.nav_catalog }}</a>
+        <a href="{% url 'gallery' %}" class="mobile-drawer__link{% if current_url_name == 'gallery' %} is-active{% endif %}">{{ t.nav_gallery }}</a>
+        <a href="{% url 'about' %}" class="mobile-drawer__link{% if current_url_name == 'about' %} is-active{% endif %}">{{ t.nav_about }}</a>
+        <a href="{% url 'developers' %}" class="mobile-drawer__link{% if current_url_name == 'developers' %} is-active{% endif %}">{{ t.nav_developers }}</a>
+        <a href="{% url 'contact' %}" class="mobile-drawer__link{% if current_url_name == 'contact' %} is-active{% endif %}">{{ t.nav_contact }}</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block cta_band %}
+  <section class="cta-band">
+    <div class="container cta-band__inner">
+      <div>
+        <h2 class="cta-band__title">{{ t.cta_title }}</h2>
+        <p class="cta-band__sub">{{ t.cta_sub }}</p>
+      </div>
+      <a href="{% url 'contact' %}" class="btn btn--ghost-light">{{ t.cta_btn }} →</a>
+    </div>
+  </section>
+  {% endblock %}
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="{% url 'index' %}" class="brand" style="margin-bottom: 14px;">
+            <img src="{% static 'img/favicon.svg' %}" alt="" class="brand__mark">
+            <span class="brand__text">
+              <span class="brand__name" style="color:#fff;">{{ t.site_short }}</span>
+              <span class="brand__sub" style="color:rgba(255,255,255,0.55);">EST. 1973 · FOUNDRY</span>
+            </span>
+          </a>
+          <p style="margin: 12px 0 0; max-width: 380px; font-size: 14px;">{{ t.footer_desc }}</p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">{{ t.footer_nav_title }}</h4>
+          <ul class="footer-links">
+            <li><a href="{% url 'index' %}">{{ t.nav_home }}</a></li>
+            <li><a href="{% url 'catalog' %}">{{ t.nav_catalog }}</a></li>
+            <li><a href="{% url 'gallery' %}">{{ t.nav_gallery }}</a></li>
+            <li><a href="{% url 'about' %}">{{ t.nav_about }}</a></li>
+            <li><a href="{% url 'developers' %}">{{ t.nav_developers }}</a></li>
+            <li><a href="{% url 'contact' %}">{{ t.nav_contact }}</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">{{ t.footer_contact_title }}</h4>
+          {% if site_info %}
+          <ul class="footer-links">
+            <li>{{ site_info.location }}</li>
+            <li>{{ site_info.phone_uz }}</li>
+            <li>{{ site_info.email }}</li>
+            <li>{{ site_info.timetable }}</li>
+          </ul>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 {{ t.footer_rights }}</span>
+        <a href="https://github.com/OdilbekDeveloper/TurakurganZavod" target="_blank" rel="noopener noreferrer" style="color: rgba(255,255,255,0.75);">GitHub · OdilbekDeveloper/TurakurganZavod</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick Quote Modal -->
+  <div id="quote-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="quote-modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal aria-label="{{ t.close }}">✕</button>
+      <span class="eyebrow">{{ t.btn_quote }}</span>
+      <h3 id="quote-modal-title" style="font-size: 22px; margin-bottom: 6px;">{{ t.product_quote_title }}</h3>
+      <p id="modal-quote-part-label" style="font-family: var(--font-mono); font-size: 12.5px; color: var(--accent); margin: 0 0 14px;"></p>
+
+      <form action="{% url 'add-contact' %}" method="post" data-ajax-inquiry>
+        {% csrf_token %}
+        <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
+        <input type="hidden" name="product_id" id="modal-quote-product-id" value="">
+        <div class="form-status" role="status"></div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="modal-name">{{ t.form_name }}</label>
+            <input id="modal-name" name="name" type="text" class="input" placeholder="{{ t.form_name_ph }}" required>
+          </div>
+          <div class="form-field">
+            <label for="modal-phone">{{ t.form_phone }}</label>
+            <input id="modal-phone" name="phone_number" type="tel" class="input" placeholder="{{ t.form_phone_ph }}" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="modal-quote-subject">{{ t.form_subject }}</label>
+          <input id="modal-quote-subject" name="subject" type="text" class="input" placeholder="{{ t.form_subject_ph }}" required>
+        </div>
+        <div class="form-field">
+          <label for="modal-message">{{ t.form_message }}</label>
+          <textarea id="modal-message" name="message" rows="3" class="textarea" placeholder="{{ t.form_message_ph }}" required></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full" data-sending="{{ t.form_sending }}">{{ t.form_submit }}</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lightbox Overlay -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button type="button" class="lightbox__btn lightbox__close" data-lb-close aria-label="{{ t.close }}">✕</button>
+    <button type="button" class="lightbox__btn lightbox__prev" data-lb-prev aria-label="Previous">‹</button>
+    <div class="lightbox__stage">
+      <img id="lightbox-img" class="lightbox__img" src="" alt="">
+      <div id="lightbox-caption" class="lightbox__caption"></div>
+    </div>
+    <button type="button" class="lightbox__btn lightbox__next" data-lb-next aria-label="Next">›</button>
+  </div>
+
+  <script src="{% static 'js/app.js' %}" defer></script>
+</body>
+</html>

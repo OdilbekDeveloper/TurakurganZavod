@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ t.gallery_title }} — {{ t.site_full }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="page-hero__bg" style="background-image: url('/media/slider/hero-foundry.jpg');"></div>
+  <div class="container page-hero__inner">
+    <span class="eyebrow" style="color: var(--amber-light);">{{ t.gallery_eyebrow }}</span>
+    <h1 class="page-hero__title">{{ t.gallery_title }}</h1>
+    <p class="page-hero__sub">{{ t.gallery_sub }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="gallery-grid gallery-grid--3">
+      {% for photo in photos %}
+      <button type="button" class="gallery-item" data-lightbox-src="{{ photo.img_url }}" data-lightbox-caption="{{ photo.caption }}">
+        <img src="{{ photo.img_url }}" alt="{{ photo.caption }}" loading="lazy">
+        {% if photo.caption %}
+        <span class="gallery-item__caption">{{ photo.caption }}</span>
+        {% endif %}
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header__text">
+        <span class="eyebrow">{{ t.gallery_eyebrow }}</span>
+        <h2 class="section-title">{{ t.cap_title }}</h2>
+      </div>
+    </div>
+
+    <div class="cap-grid">
+      <article class="cap-card">
+        <div class="cap-card__num">01 / FOUNDRY</div>
+        <h3 class="cap-card__title">{{ t.cap_1_title }}</h3>
+        <p class="cap-card__text">{{ t.cap_1_text }}</p>
+      </article>
+      <article class="cap-card">
+        <div class="cap-card__num">02 / RAILWAY</div>
+        <h3 class="cap-card__title">{{ t.cap_2_title }}</h3>
+        <p class="cap-card__text">{{ t.cap_2_text }}</p>
+      </article>
+      <article class="cap-card">
+        <div class="cap-card__num">03 / ATTACHMENTS</div>
+        <h3 class="cap-card__title">{{ t.cap_3_title }}</h3>
+        <p class="cap-card__text">{{ t.cap_3_text }}</p>
+      </article>
+      <article class="cap-card">
+        <div class="cap-card__num">04 / GOST QC</div>
+        <h3 class="cap-card__title">{{ t.cap_4_title }}</h3>
+        <p class="cap-card__text">{{ t.cap_4_text }}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% if stats %}
+<section class="section section--dark">
+  <div class="container">
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-card__num" data-counter="{{ stats.project_finished }}" data-suffix="+">{{ stats.project_finished }}+</div>
+        <div class="metric-card__label">{{ t.stat_years }}</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-card__num" data-counter="{{ stats.client }}" data-suffix="+">{{ stats.client }}+</div>
+        <div class="metric-card__label">{{ t.stat_clients }}</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-card__num" data-counter="{{ stats.hour_work }}" data-suffix="+">{{ stats.hour_work }}+</div>
+        <div class="metric-card__label">{{ t.stat_products }}</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-card__num" data-counter="{{ stats.award_won }}" data-suffix="%">{{ stats.award_won }}%</div>
+        <div class="metric-card__label">{{ t.stat_quality }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

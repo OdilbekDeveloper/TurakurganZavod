@@ -1,17 +1,32 @@
-.idea/
-.idea
-db.sqlite3
+# Python / Virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
 venv/
-mexclusive/settings.py
-# media/
+.venv/
+env/
+.env
+.env.*
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+*.log
+local_settings.py
+
+# Runtime / PIDs
+run/
+*.pid
+
+# IDEs & OS
 .idea/
-main/__pycache__/
-main/migrations/
-__pycache__
-### VisualStudioCode ###
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
 *.code-workspace
+.DS_Store
+Thumbs.db

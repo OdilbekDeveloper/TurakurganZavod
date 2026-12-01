@@ -1,0 +1,28 @@
+<article class="product-card">
+  <a href="{{ item.url }}" class="product-card__media">
+    {% if item.gost_code %}
+      <span class="product-card__badge">{{ item.gost_code }}</span>
+    {% endif %}
+    <img src="{{ item.img_url }}" alt="{{ item.name }}" loading="lazy">
+  </a>
+  <div class="product-card__body">
+    {% if item.category_title %}
+      <span class="product-card__cat">{{ item.category_title }}</span>
+    {% endif %}
+    <h3 class="product-card__title">
+      <a href="{{ item.url }}">{{ item.name }}</a>
+    </h3>
+    <p class="product-card__desc">{{ item.description }}</p>
+    <div class="product-card__actions">
+      <a href="{{ item.url }}" class="btn btn--outline btn--sm">{{ t.btn_details }}</a>
+      <button
+        type="button"
+        class="btn btn--primary btn--sm"
+        data-open-quote
+        data-part-id="{{ item.id }}"
+        data-part-name="{{ item.name }}"
+        data-part-gost="{{ item.gost_code }}"
+      >{{ t.btn_quote }}</button>
+    </div>
+  </div>
+</article>
